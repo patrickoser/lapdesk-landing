@@ -509,6 +509,15 @@ h1, h2, h3 {
   border-color: var(--accent);
 }
 
+.hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-note {
   margin-top: 16px;
   color: var(--accent);
