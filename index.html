@@ -156,8 +156,9 @@
     <div class="container cta-inner" data-reveal>
       <h2>Be first in line when we launch.</h2>
       <p>We're heading to Kickstarter soon. Drop your email and we'll let you know the moment it's live — plus early-bird pricing.</p>
-      <form class="notify-form" id="notifyForm">
-        <input type="email" placeholder="you@email.com" required aria-label="Email address">
+      <form class="notify-form" id="notifyForm" action="https://formspree.io/f/xqerdlad" method="POST">
+        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
         <button type="submit" class="btn btn-primary">Notify Me</button>
       </form>
       <p class="form-note" id="formNote"></p>
