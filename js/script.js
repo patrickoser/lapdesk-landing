@@ -57,14 +57,35 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', updateShowcase);
 updateShowcase();
 
-// ---------- Notify form (placeholder, no backend yet) ----------
+// ---------- Notify form (Formspree) ----------
 const notifyForm = document.getElementById('notifyForm');
 const formNote = document.getElementById('formNote');
 
 if (notifyForm) {
-  notifyForm.addEventListener('submit', (e) => {
+  notifyForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    formNote.textContent = "Thanks — we'll let you know when we launch.";
-    notifyForm.reset();
+
+    const submitBtn = notifyForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    formNote.textContent = '';
+
+    try {
+      const response = await fetch(notifyForm.action, {
+        method: 'POST',
+        body: new FormData(notifyForm),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        formNote.textContent = "Thanks — we'll let you know when we launch.";
+        notifyForm.reset();
+      } else {
+        formNote.textContent = 'Something went wrong — please try again.';
+      }
+    } catch {
+      formNote.textContent = 'Something went wrong — please try again.';
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 }
